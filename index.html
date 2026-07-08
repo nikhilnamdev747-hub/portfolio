@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NIKHIL NAMDEV | Architect of Data &amp; Iron</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#c3f400",
+                        "outline": "#8e9379",
+                        "on-secondary-fixed-variant": "#474646",
+                        "primary": "#ffffff",
+                        "surface-variant": "#333535",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#282a2b",
+                        "tertiary-container": "#e5e2e1",
+                        "primary-fixed-dim": "#abd600",
+                        "on-tertiary-fixed": "#1b1b1c",
+                        "on-tertiary": "#303030",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#333535",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface": "#121414",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "inverse-surface": "#e2e2e2",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "surface-container": "#1e2020",
+                        "tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-error": "#690005",
+                        "on-primary": "#283500",
+                        "secondary-fixed": "#e5e2e1",
+                        "secondary-container": "#4a4949",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "outline-variant": "#444933",
+                        "on-secondary": "#313030",
+                        "on-primary-fixed": "#161e00",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-background": "#e2e2e2",
+                        "on-tertiary-container": "#656464",
+                        "inverse-on-surface": "#2f3131",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-container-low": "#1a1c1c",
+                        "primary-container": "#c3f400",
+                        "on-surface": "#e2e2e2",
+                        "on-primary-container": "#556d00",
+                        "on-secondary-container": "#bab8b7",
+                        "background": "#121414",
+                        "secondary": "#c8c6c5",
+                        "surface-bright": "#37393a",
+                        "surface-dim": "#121414",
+                        "inverse-primary": "#506600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Archivo Narrow"],
+                        "code-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["36px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "display-lg": ["80px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "code-sm": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121414;
+            color: #e2e2e2;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-lime {
+            box-shadow: 0 0 32px 0 rgba(195, 244, 0, 0.15);
+        }
+        .industrial-border {
+            border: 1px solid #2A2A2A;
+        }
+        .power-gap {
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+        .lime-underline {
+            background: linear-gradient(to right, #c3f400, #c3f400);
+            background-size: 0% 2px;
+            background-repeat: no-repeat;
+            background-position: left bottom;
+            transition: background-size 0.3s ease;
+        }
+        .lime-underline:hover {
+            background-size: 100% 2px;
+        }
+        .hero-photo {
+            filter: grayscale(0.5) contrast(1.05) brightness(0.92) saturate(0.75);
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .hero-photo:hover {
+            transform: scale(1.01);
+        }
+        .resume-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(0, 0, 0, 0.75);
+        }
+        .resume-modal.show {
+            display: flex;
+        }
+        .resume-modal-card {
+            width: min(100%, 1040px);
+            max-height: calc(100vh - 64px);
+            overflow: auto;
+            background: #111313;
+            border: 1px solid rgba(195, 244, 0, 0.12);
+            border-radius: 1.5rem;
+            padding: 24px;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+        }
+        .resume-modal-card img {
+            border-radius: 1rem;
+            filter: grayscale(0.3) contrast(1.1) brightness(0.95);
+        }
+        .resume-modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e2e2;
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121414;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333535;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c3f400;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-fixed selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-surface-variant">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-primary-fixed tracking-tighter" href="#">NIKHIL_NAMDEV</a>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="font-label-caps text-label-caps text-primary-fixed border-b-2 border-primary-fixed pb-1" href="#home">HOME</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#about">ABOUT</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#skills">SKILLS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#fitness">FITNESS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#projects">PORTFOLIO</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#contact">CONTACT</a>
+</div>
+<button id="resumePreviewBtn" class="bg-primary-fixed text-on-primary px-6 py-2 font-label-caps text-label-caps font-bold hover:opacity-80 transition-all active:scale-95">
+                RESUME + PREVIEW
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center pt-24 overflow-hidden" id="home">
+
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-8">
+<p class="font-label-caps text-label-caps text-primary-fixed mb-4 tracking-[0.3em]">ENGINEER × ATHLETE</p>
+<h1 class="font-display-lg text-[64px] md:text-display-lg leading-tight uppercase mb-6">
+                    The Architect of <br/>
+<span class="text-primary-fixed">Data &amp; Iron</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">
+                    B.Tech Graduate from MSGU specializing in Data Analytics. Bodybuilder fueled by precision and discipline. Converting complex datasets into actionable insights and heavy weights into physical strength.
+                </p>
+<div class="flex flex-wrap gap-4">
+<a class="bg-primary-fixed text-on-primary px-8 py-4 font-label-caps text-label-caps font-bold uppercase hover:glow-lime transition-all" href="#projects">Explore Projects</a>
+<a class="border-2 border-primary-fixed text-primary-fixed px-8 py-4 font-label-caps text-label-caps font-bold uppercase hover:bg-primary-fixed hover:text-on-primary transition-all" href="#fitness">View Physique Stats</a>
+</div>
+</div>
+<div class="hidden md:block md:col-span-4 relative">
+<div class="aspect-[3/4] industrial-border p-2 bg-surface-container-low">
+<img class="w-full h-full object-cover hero-photo" data-alt="A high-contrast black and white cinematic portrait of a fit young man with a focused expression, wearing dark athletic gear. The lighting is dramatic and moody, emphasizing muscle definition and a sharp jawline. Subtle digital data overlays like faint grid lines and binary code are layered over the image in glowing Electric Lime." src="public/WhatsApp Image 2026-07-09 at 02.05.50.jpeg"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-primary-fixed p-6 text-on-primary font-label-caps text-label-caps">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span>SYSTEM_STATUS: PEAK</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- About Section -->
+<section class="power-gap bg-surface-container-lowest" id="about">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+<div class="md:col-span-5">
+<p class="font-label-caps text-label-caps text-primary-fixed mb-2">01_CORE_BIOGRAPHY</p>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-8">Dual Discipline Philosophy</h2>
+<div class="space-y-6 font-body-md text-on-surface-variant">
+<p>I believe that the rigor of engineering and the discipline of bodybuilding are two sides of the same coin. Whether I am optimizing a SQL query or pushing for a new PR on the platform, the goal is constant: maximum efficiency and growth.</p>
+<p>Education: B.Tech in Data Analytics from Maan Sarovar Global University. My academic background provides the mathematical foundation for my data modeling, while my personal journey in fitness builds the grit necessary for high-stakes problem solving.</p>
+</div>
+<div class="mt-12 space-y-4 industrial-border p-6 bg-surface-container">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed">call</span>
+<span class="font-code-sm text-code-sm">+91 9301503522</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed">mail</span>
+<span class="font-code-sm text-code-sm">nikhilnamdev747@gmail.com</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-7 grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-8 industrial-border flex flex-col justify-between">
+<span class="font-label-caps text-label-caps text-primary-fixed">ANALYST_KPI</span>
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">99%</h3>
+<p class="font-code-sm text-code-sm text-on-surface-variant">Data Accuracy Rate in Project Models</p>
+</div>
+</div>
+<div class="bg-surface-container p-8 industrial-border flex flex-col justify-between">
+<span class="font-label-caps text-label-caps text-primary-fixed">STRENGTH_INDEX</span>
+<div>
+<h3 class="font-headline-md text-headline-md mb-2">1355</h3>
+<p class="font-code-sm text-code-sm text-on-surface-variant">Total Combined Powerlifting Total (LBS)</p>
+</div>
+</div>
+<div class="bg-surface-container p-8 industrial-border flex flex-col justify-between col-span-2">
+<span class="font-label-caps text-label-caps text-primary-fixed">EXPERIENCE_STACK</span>
+<div class="flex flex-wrap gap-x-12 gap-y-4 mt-4">
+<div>
+<h4 class="font-label-caps text-label-caps text-primary">MS EXCEL</h4>
+<p class="text-xs text-on-surface-variant uppercase">Power Pivot / VBA</p>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary">PYTHON</h4>
+<p class="text-xs text-on-surface-variant uppercase">Pandas / Scikit-Learn</p>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary">DATA VIZ</h4>
+<p class="text-xs text-on-surface-variant uppercase">Tableau / Matplotlib</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="power-gap" id="skills">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-16">
+<p class="font-label-caps text-label-caps text-primary-fixed mb-2 text-center">02_TECHNICAL_STACK</p>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase text-center">Precision Tools</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Skill Card 1 -->
+<div class="bg-surface-container p-8 industrial-border group hover:border-primary-fixed transition-colors">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-6 block">SQL_ENGINEERING</span>
+<h3 class="font-headline-md text-headline-md mb-6 uppercase">Data Mining</h3>
+<div class="space-y-4">
+<div class="w-full bg-surface-variant h-1">
+<div class="bg-primary-fixed h-1 w-[90%]"></div>
+</div>
+<p class="font-body-md text-on-surface-variant">Advanced querying, database normalization, and large-scale data extraction for behavioral analysis.</p>
+</div>
+</div>
+<!-- Skill Card 2 -->
+<div class="bg-surface-container p-8 industrial-border group hover:border-primary-fixed transition-colors">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-6 block">PREDICTIVE_MODELS</span>
+<h3 class="font-headline-md text-headline-md mb-6 uppercase">Python Dev</h3>
+<div class="space-y-4">
+<div class="w-full bg-surface-variant h-1">
+<div class="bg-primary-fixed h-1 w-[85%]"></div>
+</div>
+<p class="font-body-md text-on-surface-variant">Automating workflows and building machine learning pipelines using modern data science libraries.</p>
+</div>
+</div>
+<!-- Skill Card 3 -->
+<div class="bg-surface-container p-8 industrial-border group hover:border-primary-fixed transition-colors">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-6 block">VISUAL_ANALYTICS</span>
+<h3 class="font-headline-md text-headline-md mb-6 uppercase">BI Tools</h3>
+<div class="space-y-4">
+<div class="w-full bg-surface-variant h-1">
+<div class="bg-primary-fixed h-1 w-[95%]"></div>
+</div>
+<p class="font-body-md text-on-surface-variant">Crafting high-impact dashboards that translate raw telemetry into board-room ready stories.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Fitness Journey Section -->
+<section class="relative power-gap overflow-hidden" id="fitness">
+<div class="absolute inset-0 bg-cover bg-center opacity-20 filter grayscale" data-alt="A gritty, cinematic long exposure photo of a powerlifting platform in a dimly lit industrial gym. Clouds of chalk dust hang in the air, catching the sharp side-lighting. A heavy barbell with multiple iron plates sits on the floor. The overall color palette is dark charcoal and steel with a single bright Electric Lime highlight on the gym timer." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBr7ySoZPHCqLQfKZ5sQ4SkH4WZJCoyd3HbsQ4eW_e4MAK8UW98QXW_DTifxMrrwPOK9WJeWof6LhKo6gN2_bLM3bXpB1UItKY96C4zm8cY3cPwOHkvAlFKgQr5rw_34SeIqaD6GYUf3b56L7cNOAMDvCR12sgrxY0XEM15Kv5E1MLGrI906Rt9on4pQ3l5jcxQ-RberVsp1j2XUVm3vyUaNqCEWw9J7RwXdqwwEJGIABFJDJA6MVcQQeThjfU3aQd2iy_z-_oLvxU')"></div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+<div>
+<p class="font-label-caps text-label-caps text-primary-fixed mb-2">03_PHYSICAL_BENCHMARKS</p>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase">Mechanical Strength</h2>
+</div>
+<div class="max-w-md">
+<p class="font-body-md text-on-surface-variant italic">"The body is the hardware, the mind is the software. Neither should be neglected in the pursuit of the absolute."</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+<div class="bg-background/80 backdrop-blur-sm p-6 industrial-border text-center">
+<span class="font-label-caps text-label-caps text-primary-fixed">HEIGHT</span>
+<p class="font-headline-md text-headline-md mt-4">5'11"</p>
+</div>
+<div class="bg-background/80 backdrop-blur-sm p-6 industrial-border text-center">
+<span class="font-label-caps text-label-caps text-primary-fixed">WEIGHT</span>
+<p class="font-headline-md text-headline-md mt-4">64 kg</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-background/80 backdrop-blur-sm p-10 industrial-border text-center min-h-[250px]">
+<span class="font-label-caps text-label-caps text-primary-fixed">BENCH_PRESS</span>
+<div class="my-6 space-y-3">
+<h4 class="font-display-lg text-[64px] text-primary leading-tight">100</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant tracking-widest">KG</p>
+</div>
+<div class="h-1 w-16 bg-primary-fixed mx-auto"></div>
+</div>
+<div class="bg-background/80 backdrop-blur-sm p-10 border-2 border-primary-fixed text-center glow-lime min-h-[250px]">
+<span class="font-label-caps text-label-caps text-primary-fixed">SQUAT_MAX</span>
+<div class="my-6 space-y-3">
+<h4 class="font-display-lg text-[64px] text-primary leading-tight">120</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant tracking-widest">KG</p>
+</div>
+<div class="h-1 w-16 bg-primary-fixed mx-auto"></div>
+</div>
+<div class="bg-background/80 backdrop-blur-sm p-10 industrial-border text-center min-h-[250px]">
+<span class="font-label-caps text-label-caps text-primary-fixed">DEADLIFT_PULL</span>
+<div class="my-6 space-y-3">
+<h4 class="font-display-lg text-[64px] text-primary leading-tight">200</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant tracking-widest">KG</p>
+</div>
+<div class="h-1 w-16 bg-primary-fixed mx-auto"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Showcase (Bento Grid) -->
+<section class="power-gap bg-surface-container-low" id="projects">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-16">
+<p class="font-label-caps text-label-caps text-primary-fixed mb-2">04_PROJECT_ARCHIVE</p>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase">Case Studies &amp; Experiments</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Big Feature Project -->
+<div class="md:col-span-8 bg-surface-container p-8 industrial-border flex flex-col justify-between group cursor-pointer relative overflow-hidden">
+<div class="relative z-10">
+<span class="font-code-sm text-code-sm text-primary-fixed mb-4 block">DEPLOYED_APP</span>
+<h3 class="font-headline-lg text-headline-md md:text-headline-lg mb-4">NEURAL_STRENGTH ENGINE</h3>
+<p class="font-body-md text-on-surface-variant max-w-md">An AI-driven workout optimization tool that predicts plateaus using historical training volume datasets and musculoskeletal telemetry.</p>
+</div>
+<div class="mt-8 flex gap-4 relative z-10">
+<span class="font-label-caps text-label-caps px-3 py-1 bg-surface-variant">PYTHON</span>
+<span class="font-label-caps text-label-caps px-3 py-1 bg-surface-variant">TENSORFLOW</span>
+<span class="font-label-caps text-label-caps px-3 py-1 bg-surface-variant">D3.JS</span>
+</div>
+<div class="absolute right-0 top-0 w-1/2 h-full opacity-10 group-hover:opacity-30 transition-opacity">
+
+</div>
+</div>
+<!-- Side Project 1 -->
+<div class="md:col-span-4 bg-surface-container p-8 industrial-border group hover:bg-surface-container-high transition-colors">
+<span class="font-code-sm text-code-sm text-on-surface-variant mb-4 block">DATA_VIZ</span>
+<h3 class="font-headline-md text-headline-md mb-4 uppercase">Finance Dashboard</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Interactive Tableau visualization for tracking crypto market volatility against traditional commodity benchmarks.</p>
+<a class="text-primary-fixed font-label-caps text-label-caps inline-flex items-center gap-2 group-hover:underline" href="#">VIEW_REPO <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+</div>
+<!-- Side Project 2 -->
+<div class="md:col-span-4 bg-surface-container p-8 industrial-border group hover:bg-surface-container-high transition-colors">
+<span class="font-code-sm text-code-sm text-on-surface-variant mb-4 block">EXCEL_AUTOMATION</span>
+<h3 class="font-headline-md text-headline-md mb-4 uppercase">Inventory Bot</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Automated supply chain reporting system using VBA and Power Query to reduce manual data entry by 85%.</p>
+<a class="text-primary-fixed font-label-caps text-label-caps inline-flex items-center gap-2 group-hover:underline" href="#">VIEW_REPO <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+</div>
+<!-- Side Project 3 -->
+<div class="md:col-span-8 bg-surface-container p-8 industrial-border flex flex-col md:flex-row gap-8 items-center">
+<div class="w-full md:w-1/3">
+<img class="w-full aspect-video md:aspect-square object-cover industrial-border" data-alt="A clean screenshot of a technical web dashboard interface on a dark screen. The UI features sleek line charts in Electric Lime, high-contrast typography, and minimalist cards. The design is inspired by modern Fintech and performance monitoring applications, feeling futuristic and precise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf_RG5EOt6R4pL8ayGaND4G0V9iA8Xo9cuCF96Nev4lPupud33Vf0EwFSwzYwUEFdBDdE2-YuNCudy4ZybBFnHBi-RQaatWzLlVvdJvFdlPzBuGrouoD8UioCVpbrC0Gkuo_XjIfA8fTdgMLWktLj7h5GNihb-FCqyn876fU0VJ-OJm6y7d_vffd0Tua6ZV2FrnpZjLwhi3NbKUGdMHBjP7MoSnZDpPJ3sIFUK0ITn3zgpDwse8Cd-xIbC05-xoIsM7C18YuGTMpY"/>
+</div>
+<div class="w-full md:w-2/3">
+<span class="font-code-sm text-code-sm text-on-surface-variant mb-4 block">WEB_DEV</span>
+<h3 class="font-headline-md text-headline-md mb-2 uppercase">Personal Performance Hub</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Custom-built dashboard tracking nutrition, training volume, and sleep quality using React and a localized PostgreSQL database.</p>
+<div class="flex gap-2">
+<span class="font-label-caps text-label-caps text-[10px] border border-surface-variant px-2 py-1">REACT</span>
+<span class="font-label-caps text-label-caps text-[10px] border border-surface-variant px-2 py-1">POSTGRES</span>
+<span class="font-label-caps text-label-caps text-[10px] border border-surface-variant px-2 py-1">TAILWIND</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact / CTA Section -->
+<section class="power-gap bg-background" id="contact">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="industrial-border bg-surface-container p-8 md:p-16 relative overflow-hidden">
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-6 leading-tight">Ready to <br/> Build Something <br/> <span class="text-primary-fixed">Indestructible?</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">Whether you need a data-driven strategy for your business or a strength-focused coach to transform your physique, let's start the conversation.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="bg-primary-fixed text-on-primary px-8 py-4 font-label-caps text-label-caps font-bold text-center hover:glow-lime transition-all" href="mailto:nikhilnamdev747@gmail.com">HIRE ME FOR DATA</a>
+<a class="border-2 border-primary-fixed text-primary-fixed px-8 py-4 font-label-caps text-label-caps font-bold text-center hover:bg-primary-fixed hover:text-on-primary transition-all" href="tel:+919301503522">WORKOUT WITH ME</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-background p-6 industrial-border">
+<span class="font-label-caps text-label-caps text-primary-fixed block mb-2">LOCATION</span>
+<p class="font-body-md text-primary">BHOPAL, IN</p>
+</div>
+<div class="bg-background p-6 industrial-border">
+<span class="font-label-caps text-label-caps text-primary-fixed block mb-2">AVAILABILITY</span>
+<p class="font-body-md text-primary">OPEN TO RELOCATE</p>
+</div>
+<div class="bg-background p-6 industrial-border col-span-2">
+<span class="font-label-caps text-label-caps text-primary-fixed block mb-2">TIMEZONE</span>
+<p class="font-body-md text-primary">GMT +5:30 (IST)</p>
+</div>
+</div>
+</div>
+<!-- Background decorative text -->
+<div class="absolute -right-20 -bottom-20 opacity-[0.03] select-none pointer-events-none">
+<span class="font-display-lg text-[300px] leading-none uppercase">BUILD</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-12 border-t border-surface-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-gutter max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-md text-headline-md text-primary-fixed font-bold tracking-tighter">NIKHIL NAMDEV</span>
+<p class="font-code-sm text-code-sm text-on-surface-variant">© 2024 NIKHIL NAMDEV. ANALYTICS_BY_STRENGTH.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary-fixed transition-colors duration-300 active:scale-95" href="#">GITHUB</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary-fixed transition-colors duration-300 active:scale-95" href="#">LINKEDIN</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary-fixed transition-colors duration-300 active:scale-95" href="#">INSTAGRAM</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary-fixed transition-colors duration-300 active:scale-95" href="#">TWITTER</a>
+</div>
+</div>
+</footer>
+<div id="resumeModal" class="resume-modal" aria-hidden="true">
+    <div class="resume-modal-card">
+        <button id="resumeModalClose" class="resume-modal-close" aria-label="Close resume preview">×</button>
+        <div class="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+            <div class="space-y-6">
+                <p class="font-label-caps text-label-caps text-primary-fixed mb-4">RESUME_PREVIEW</p>
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase">Preview My Resume</h2>
+                <p class="font-body-md text-on-surface-variant">This is the resume preview from the file you added. Open or download the full resume image anytime from here.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a class="bg-primary-fixed text-on-primary px-6 py-3 font-label-caps text-label-caps font-bold uppercase hover:opacity-90 transition-all" href="public/Modern Minimalist CV Resume-2.png" target="_blank">Open Resume</a>
+                    <a class="border-2 border-primary-fixed text-primary-fixed px-6 py-3 font-label-caps text-label-caps font-bold uppercase hover:bg-primary-fixed hover:text-on-primary transition-all" href="public/Modern Minimalist CV Resume-2.png" download="Nikhil_Namdev_Resume.png">Download Resume</a>
+                </div>
+            </div>
+            <div class="overflow-hidden">
+                <img src="public/Modern Minimalist CV Resume-2.png" alt="Resume preview" class="w-full object-cover" />
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+        // Simple scroll spy for active navigation state
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section, header');
+            const navLinks = document.querySelectorAll('nav div a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary-fixed', 'border-b-2', 'border-primary-fixed', 'pb-1');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('text-primary-fixed', 'border-b-2', 'border-primary-fixed', 'pb-1');
+                    link.classList.remove('text-on-surface-variant');
+                }
+            });
+        });
+
+        const resumePreviewBtn = document.getElementById('resumePreviewBtn');
+        const resumeModal = document.getElementById('resumeModal');
+        const resumeModalClose = document.getElementById('resumeModalClose');
+
+        if (resumePreviewBtn && resumeModal && resumeModalClose) {
+            resumePreviewBtn.addEventListener('click', () => {
+                resumeModal.classList.add('show');
+                resumeModal.setAttribute('aria-hidden', 'false');
+            });
+            resumeModalClose.addEventListener('click', () => {
+                resumeModal.classList.remove('show');
+                resumeModal.setAttribute('aria-hidden', 'true');
+            });
+            resumeModal.addEventListener('click', (event) => {
+                if (event.target === resumeModal) {
+                    resumeModal.classList.remove('show');
+                    resumeModal.setAttribute('aria-hidden', 'true');
+                }
+            });
+        }
+    </script>
+</body></html>
